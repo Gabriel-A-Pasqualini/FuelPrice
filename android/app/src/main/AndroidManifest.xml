@@ -2,6 +2,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.example.fuelprice">
 
+    <!-- 🔹 Acesso à API de preços (FuelPriceApi) e aos tiles do mapa -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <!-- 🔹 Permissões de localização -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
@@ -53,6 +56,11 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- 🔹 Abrir rotas no app de navegação (url_launcher) -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
         </intent>
     </queries>
 

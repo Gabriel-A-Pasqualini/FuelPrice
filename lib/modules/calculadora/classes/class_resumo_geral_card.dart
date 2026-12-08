@@ -21,9 +21,12 @@ class ResumoGeralCard extends StatelessWidget {
         Text(
           "Relação Etanol/Gasolina: ${resultado.relacao.toStringAsFixed(2)}",
         ),
+        Text(
+          "Etanol compensa no seu veículo abaixo de: ${resultado.relacaoEquilibrio.toStringAsFixed(2)}",
+        ),
         Text.rich(
           TextSpan(
-            text: "Melhor pela regra do 0.7: ",
+            text: "Menor custo por km: ",
             style: const TextStyle(fontSize: 18),
             children: [
               TextSpan(
