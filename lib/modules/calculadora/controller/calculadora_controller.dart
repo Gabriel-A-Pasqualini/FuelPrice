@@ -4,6 +4,7 @@ import 'package:fuelprice/modules/calculadora/classes/class_economia_info.dart';
 import 'package:fuelprice/modules/calculadora/classes/class_resultado_calculo.dart';
 import 'package:fuelprice/data/classes/class_veiculo.dart';
 import 'package:fuelprice/helper/data_base_helper.dart';
+import 'package:fuelprice/modules/calculadora/domain/economia_calculos.dart';
 
 class CalculadoraController {
   final DatabaseHelper db = DatabaseHelper.instance;
@@ -142,9 +143,21 @@ class CalculadoraController {
           custoKmGasolinaEstrada,
         );
 
+    // Decide pelo custo por km com o consumo real do veículo (média cidade/estrada),
+    // não pela regra fixa dos 70%.
+    final kmLGasolina = (veiculo.gasolinaCidade + veiculo.gasolinaEstrada) / 2;
+    final kmLEtanol = (veiculo.etanolCidade + veiculo.etanolEstrada) / 2;
+    final comparacao = compararGasolinaEtanol(
+      precoGasolina: precoGasolina,
+      precoEtanol: precoEtanol,
+      kmPorLitroGasolina: kmLGasolina,
+      kmPorLitroEtanol: kmLEtanol,
+    );
+
     return ResultadoCalculo(
       relacao: relacao,
-      melhorCombustivel: _obterMelhorCombustivel(relacao),
+      relacaoEquilibrio: relacaoEquilibrio(kmPorLitroGasolina: kmLGasolina, kmPorLitroEtanol: kmLEtanol),
+      melhorCombustivel: comparacao.melhor == Combustivel.etanol ? "ETANOL" : "GASOLINA",
       valorAbastecido: valorAbastecer,
 
       km: CombustivelInfo(
@@ -218,12 +231,6 @@ class CalculadoraController {
     double valor2,
   ) {
     return valor1 < valor2 ? valor1 : valor2;
-  }
-
-  String _obterMelhorCombustivel(double relacao) {
-    return relacao < 0.70
-        ? "ETANOL"
-        : "GASOLINA";
   }
 
   void _mostrarMensagem(

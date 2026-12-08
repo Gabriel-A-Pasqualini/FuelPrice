@@ -8,6 +8,7 @@ import 'package:fuelprice/modules/index/view/widgets/fuel_compare_card.dart';
 import 'package:fuelprice/modules/index/view/widgets/fuel_gauge_widget.dart';
 import 'package:fuelprice/modules/index/view/widgets/fuel_summary_card.dart';
 import 'package:fuelprice/modules/index/view/widgets/header_widget.dart';
+import 'package:fuelprice/modules/postos/view/postos_view.dart';
 import 'package:fuelprice/modules/tracking/view/tracking_view.dart';
 import 'package:fuelprice/modules/veiculo/cadastro/view/veiculo_view.dart';
 import 'package:fuelprice/modules/veiculo/listagem/veiculos_list_view.dart.dart';
@@ -39,7 +40,7 @@ class _IndexPageState extends State<IndexPage> {
       CalculadoraCombustivelWidget(key: calculadoraKey),
       const TrackingMapaPage(),
       const VeiculoWidget(),
-      const Center(child: Text("Mais")),
+      const PostosView(),
     ];
   }
 
@@ -138,7 +139,7 @@ class _IndexPageState extends State<IndexPage> {
             icon: Icon(Icons.directions_car_rounded),
             label: "Veículos",
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.more_horiz), label: "Mais"),
+          BottomNavigationBarItem(icon: Icon(Icons.price_change_outlined), label: "Postos"),
         ],
       ),
     );

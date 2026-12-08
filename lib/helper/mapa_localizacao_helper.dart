@@ -14,7 +14,7 @@ Widget mapaLocalizacao(double lat, double lng) {
       children: [
         TileLayer(
           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-          userAgentPackageName: 'com.seu.app',
+          userAgentPackageName: 'com.example.fuelprice',
         ),
         MarkerLayer(
           markers: [

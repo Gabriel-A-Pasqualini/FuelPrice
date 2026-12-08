@@ -52,7 +52,7 @@ class _TrackingMapaPageState extends State<TrackingMapaPage> {
                 TileLayer(
                   urlTemplate:
                       'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.seu.app',
+                  userAgentPackageName: 'com.example.fuelprice',
                 ),
 
                 /// LINHA DO TRAJETO
